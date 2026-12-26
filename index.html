@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Wedding Invitation</title>
+<meta name="claude:search" content="An Indian wedding invitation website with an arched photo frame, falling petals and a gold foil scratch card that reveals the date and a countdown. Guests can view venue details, get directions and add the event to their calendar.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#fbf6ec;--card:#fffaf2;--ink:#4a2f2b;--maroon:#6e1f2c;--gold:#a8823c;--blush:#f3d6d2;--beige:#efe3cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231417;--card:#2e1b1f;--ink:#f1e2d0;--maroon:#f0b9b6;--gold:#d4b06a;--blush:#4a252d;--beige:#35231f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#231417;--card:#2e1b1f;--ink:#f1e2d0;--maroon:#f0b9b6;--gold:#d4b06a;--blush:#4a252d;--beige:#35231f;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg) radial-gradient(rgba(168,130,60,.14) 1px,transparent 1px) 0 0/18px 18px;color:var(--ink);font:500 19px/1.6 'Cormorant Garamond',Georgia,serif;overflow-x:hidden}
+.script{font-family:'Great Vibes',cursive;color:var(--maroon);font-weight:400;line-height:1.25}
+.gold{color:var(--gold)}
+.frame{background:var(--card);border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:6px}
+.arch{border-radius:999px 999px 14px 14px}
+.btn{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:.6rem 1.5rem;transition:.25s}
+.btn.fill{background:#6e1f2c;color:#fff6e8}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.petal{position:fixed;top:-30px;width:12px;height:17px;border-radius:100% 0 100% 0;background:#e6a8a8;opacity:.55;pointer-events:none;animation:fall linear infinite;z-index:20}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(420deg)}}
+.spark{position:absolute;color:#e8c36a;pointer-events:none}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 10% 15%,rgba(236,150,150,.38),transparent 45%),radial-gradient(circle at 90% 45%,rgba(232,190,90,.34),transparent 45%),radial-gradient(circle at 25% 90%,rgba(150,40,60,.22),transparent 45%)}
+.mandala{position:absolute;width:min(120vw,620px);aspect-ratio:1;color:var(--gold);opacity:.3;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.twinkle{position:absolute;color:var(--gold);animation:twinkle 3.5s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+.glow{position:absolute;bottom:-10px;border-radius:50%;background:#f3c65f;box-shadow:0 0 12px 4px rgba(243,198,95,.6);animation:rise linear infinite}
+@keyframes rise{0%{opacity:0}20%,70%{opacity:.8}100%{transform:translateY(-105vh);opacity:0}}
+.toran{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;display:flex;justify-content:space-between;border-top:4px solid var(--gold);pointer-events:none}
+.string{display:flex;flex-direction:column;align-items:center;transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
+.string i{width:15px;height:15px;margin-bottom:-2px;border-radius:50%;background:radial-gradient(circle,#ffd35a 20%,#ee8a12 60%,#c65a08)}
+.string b{width:10px;height:18px;border-radius:0 100% 0 100%;background:#4f7a35}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.diyas{display:flex;justify-content:center;gap:28px;margin-top:2.5rem}
+.diya{width:38px;height:18px;border-radius:0 0 40px 40px;background:linear-gradient(#d98a3d,#8a3d1c);position:relative}
+.diya:before{content:'';position:absolute;left:14px;bottom:17px;width:10px;height:18px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:#ffc33d;box-shadow:0 0 18px 7px rgba(255,170,40,.55);animation:flame .7s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scale(.85,1.12)}}
+@media (prefers-reduced-motion:reduce){.petal,.glow{display:none}.mandala,.twinkle{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="root"><p style="text-align:center;padding:40vh 1rem">Opening your invitation…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script src="config.js"></script>
+<script>
+
+
+const { useState, useEffect, useRef } = React;
+const { motion } = Motion;
+const html = htm.bind(React.createElement);
+const start = new Date(CONFIG.start);
+const fmt = o => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", ...o }).format(start);
+const DATE = fmt({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const TIME = fmt({ hour: "numeric", minute: "2-digit", hour12: true }) + " IST";
+
+const Reveal = ({ children, className = "" }) => html`<${motion.section} className=${"px-5 py-20 text-center max-w-4xl mx-auto " + className}
+  initial=${{ opacity: 0, y: 24 }} whileInView=${{ opacity: 1, y: 0 }} viewport=${{ once: true, amount: .2 }} transition=${{ duration: .9 }}>${children}<//>`;
+
+const Photo = ({ src, label, className }) => html`<div className=${"frame arch overflow-hidden mx-auto " + className}>
+  ${src ? html`<img src=${src} alt=${label} loading="lazy" className="w-full h-full object-cover"/>`
+  : html`<div role="img" aria-label=${label + " photo placeholder"} className="w-full h-full flex flex-col items-center justify-center" style=${{ background: "linear-gradient(var(--blush),var(--beige))" }}>
+      <span className="script text-6xl">❀</span><span className="italic px-6">${label}’s photograph</span></div>`}
+</div>`;
+
+const Hero = () => html`<${motion.header} className="min-h-screen flex flex-col items-center justify-center text-center px-6 py-12"
+  initial=${{ opacity: 0 }} animate=${{ opacity: 1 }} transition=${{ duration: 1.8 }}>
+  <p className="italic text-2xl mb-6">Together with our families</p>
+  <${Photo} src=${CONFIG.photos.couple} label="The couple" className="w-64 h-96 sm:w-80 sm:h-[28rem]"/>
+  <h1 className="script text-5xl sm:text-7xl mt-8">${CONFIG.bride} & ${CONFIG.groom}</h1>
+  <p className="text-2xl gold mt-2">Two Hearts, One Beautiful Journey</p>
+  <a href="#surprise" className="mt-8 italic">Scroll to begin our story ↓</a>
+<//>`;
+
+function Countdown() {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const s = Math.max(0, Math.floor((start - now) / 1000));
+  const parts = [["Days", Math.floor(s / 86400)], ["Hours", Math.floor(s / 3600) % 24], ["Minutes", Math.floor(s / 60) % 60], ["Seconds", s % 60]];
+  return html`<div className="grid grid-cols-4 gap-2 mt-5 w-full">${parts.map(([l, v]) => html`<div key=${l} className="border-t border-b py-2" style=${{ borderColor: "var(--gold)" }}>
+    <div className="text-3xl tabular-nums">${String(v).padStart(2, "0")}</div><div className="text-sm">${l}</div></div>`)}</div>`;
+}
+
+function ScratchCard() {
+  const ref = useRef(), last = useRef(null), cells = useRef(new Set());
+  const [done, setDone] = useState(false);
+  const paint = () => {
+    const c = ref.current; if (!c) return;
+    const { width: w, height: h } = c.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    c.width = w * d; c.height = h * d; cells.current.clear();
+    const x = c.getContext("2d"); x.scale(d, d);
+    const g = x.createLinearGradient(0, 0, w, h);
+    ["#8d6a2b", "#e9cf8b", "#b8924a", "#f7e6b4", "#9c7732"].forEach((col, i) => g.addColorStop(i / 4, col));
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) { x.fillStyle = i % 2 ? "rgba(255,255,255,.25)" : "rgba(90,60,10,.2)"; x.fillRect(Math.random() * w, Math.random() * h, 1.5, 1.5); }
+    x.strokeStyle = "#fff3cf"; x.strokeRect(12, 12, w - 24, h - 24); x.strokeRect(18, 18, w - 36, h - 36);
+    x.fillStyle = "#4f2a12"; x.textAlign = "center";
+    x.font = "44px 'Great Vibes', cursive"; x.fillText("Scratch Here ✨", w / 2, h / 2);
+    x.font = "italic 20px 'Cormorant Garamond', serif"; x.fillText("✿  our date is hiding  ✿", w / 2, h / 2 + 40);
+  };
+  useEffect(() => {
+    let w = 0, touched = false;
+    document.fonts.ready.then(() => { if (!cells.current.size) paint(); });
+    const ro = new ResizeObserver(([e]) => { if (e.contentRect.width !== w) { w = e.contentRect.width; paint(); } });
+    if (ref.current) ro.observe(ref.current);
+    return () => ro.disconnect();
+  }, []);
+  const scratch = e => {
+    if (!last.current) return;
+    const c = ref.current, r = c.getBoundingClientRect(), x = c.getContext("2d"), R = 24;
+    const p = { x: e.clientX - r.left, y: e.clientY - r.top }, a = last.current;
+    x.globalCompositeOperation = "destination-out"; x.lineWidth = R * 2; x.lineCap = "round";
+    x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(p.x + .1, p.y); x.stroke();
+    // track coverage on a 16 × 20 grid
+    const cw = r.width / 16, ch = r.height / 20, n = Math.ceil(Math.hypot(p.x - a.x, p.y - a.y) / 8) + 1;
+    for (let k = 0; k <= n; k++) {
+      const px = a.x + (p.x - a.x) * k / n, py = a.y + (p.y - a.y) * k / n;
+      for (let i = 0; i < 16; i++) for (let j = 0; j < 20; j++)
+        if (Math.hypot((i + .5) * cw - px, (j + .5) * ch - py) < R) cells.current.add(i + "," + j);
+    }
+    last.current = p;
+    if (cells.current.size > 320 * .45) setDone(true);
+  };
+  const down = e => { e.currentTarget.setPointerCapture(e.pointerId); const r = ref.current.getBoundingClientRect(); last.current = { x: e.clientX - r.left, y: e.clientY - r.top }; scratch(e); };
+  const up = () => last.current = null;
+
+  return html`<${Reveal}>
+    <h2 className="script text-5xl sm:text-6xl">A Little Surprise Awaits...</h2>
+    <p className="italic mt-2 mb-10">Something special is waiting to be discovered. Scratch to reveal!</p>
+    <div className="relative mx-auto max-w-sm">
+      <div className="frame relative rounded-xl overflow-hidden" style=${{ height: 440 }}>
+        <div className="h-full flex flex-col items-center justify-center px-5" aria-hidden=${!done}>
+          <p className="gold text-xl font-semibold">THE BIG DAY IS HERE!</p>
+          <p className="script text-6xl">Save the Date</p>
+          <${motion.p} className="text-2xl mt-3" animate=${done ? { scale: [.7, 1.12, 1] } : {}} transition=${{ duration: 1 }}>${DATE}<//>
+          <${Countdown}/>
+        </div>
+        <${motion.canvas} ref=${ref} className="absolute inset-0 w-full h-full cursor-pointer" style=${{ touchAction: "none", pointerEvents: done ? "none" : "auto" }}
+          animate=${{ opacity: done ? 0 : 1 }} transition=${{ duration: 1 }} onPointerDown=${down} onPointerMove=${scratch} onPointerUp=${up} onPointerCancel=${up} aria-label="Gold scratch card hiding the wedding date"/>
+      </div>
+      ${done && Array.from({ length: 28 }, (_, i) => { const a = i / 28 * 6.283, d = 140 + (i % 4) * 35; return html`<${motion.span} key=${i} className="spark" style=${{ left: "50%", top: "50%", fontSize: 14 + i % 3 * 8 }}
+        initial=${{ x: 0, y: 0, opacity: 1, scale: 0 }} animate=${{ x: Math.cos(a) * d, y: Math.sin(a) * d * 1.3, opacity: 0, scale: 1.4, rotate: 180 }} transition=${{ duration: 1.8, ease: "easeOut" }}>✦<//>`; })}
+    </div>
+    ${!done && html`<button className="mt-6 underline italic" onClick=${() => setDone(true)}>Reveal without scratching</button>`}
+  <//>`;
+}
+
+const Couple = () => html`<${Reveal}>
+  <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
+    ${[["Bride", CONFIG.bride, CONFIG.photos.bride], null, ["Groom", CONFIG.groom, CONFIG.photos.groom]].map(p => p
+      ? html`<div key=${p[0]}><${Photo} src=${p[2]} label=${p[0]} className="w-60 h-80"/><p className="mt-5 italic">${p[0]}</p><h3 className="script text-4xl">${p[1]}</h3></div>`
+      : html`<${motion.div} key="amp" className="script text-8xl" animate=${{ scale: [1, 1.15, 1] }} transition=${{ duration: 3, repeat: Infinity }}>&<//>`)}
+  </div>
+  <p className="italic text-2xl mt-10">Two souls, one journey, one forever.</p>
+<//>`;
+
+function Venue() {
+  const z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const cal = "https://calendar.google.com/calendar/render?" + new URLSearchParams({ action: "TEMPLATE", text: `Wedding of ${CONFIG.bride} & ${CONFIG.groom}`, dates: z(start) + "/" + z(new Date(+start + CONFIG.durationHours * 36e5)), location: `${CONFIG.venue}, ${CONFIG.address}` });
+  const map = "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(`${CONFIG.venue}, ${CONFIG.address}`);
+  return html`<${Reveal}>
+    <div className="frame arch max-w-md mx-auto px-6 pt-20 pb-10">
+      <h2 className="script text-4xl">With the blessings of our families</h2>
+      <h3 className="text-3xl gold mt-6">Wedding Ceremony</h3>
+      <p className="mt-4">${DATE}<br/>${TIME}</p>
+      <svg className="mx-auto mt-6 gold" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.500 7 12 7 12z"/><circle cx="12" cy="10" r="2.500"/></svg>
+      <p className="text-2xl mt-2">${CONFIG.venue}</p><p>${CONFIG.address}</p>
+      <p className="italic my-6">${CONFIG.welcome}</p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <a className="btn fill" href=${map} target="_blank" rel="noopener">Get Directions</a>
+        <a className="btn" href=${cal} target="_blank" rel="noopener">Add to Calendar</a>
+      </div>
+    </div>
+  <//>`;
+}
+
+const Closing = () => html`<${motion.footer} className="text-center px-6 py-28" style=${{ background: "linear-gradient(transparent,var(--beige),var(--blush))" }}
+  initial=${{ opacity: 0 }} whileInView=${{ opacity: 1 }} viewport=${{ amount: .35 }} transition=${{ duration: 1.5 }}>
+  <p className="gold text-3xl" aria-hidden="true">❀ ✿ ❀</p>
+  <h2 className="script text-5xl sm:text-6xl mt-4">We can't wait to celebrate with you!</h2>
+  <p className="italic mt-4">Your presence will make our special day even more memorable.</p>
+  <p className="mt-10">With Love,</p>
+  <p className="script text-4xl">${CONFIG.bride} & ${CONFIG.groom}</p>
+<//>`;
+
+const App = () => html`<${React.Fragment}>
+  ${Array.from({ length: 12 }, (_, i) => html`<i key=${i} className="petal" style=${{ left: (i * 8.500) + "%", animationDuration: 11 + i % 5 * 2 + "s", animationDelay: -i * 1.7 + "s" }}/>`)}
+  <${Hero}/><main><div id="surprise"><${ScratchCard}/></div><${Couple}/><${Venue}/></main><${Closing}/>
+<//>`;
+
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+
+/* Background: mandalas, rising lights and marigold toran */
+const ring = (n, shape) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${i * 360 / n})">${shape}</g>`).join("");
+const mandala = `<svg viewBox="-100 -100 200 200" fill="none" stroke="currentColor" stroke-width=".6"><circle r="14"/><circle r="44"/><circle r="72"/>${ring(8, '<path d="M0-14C12-26 8-38 0-44C-8-38-12-26 0-14Z"/>')}${ring(16, '<path d="M0-44C14-54 10-66 0-72C-10-66-14-54 0-44Z"/><circle cy="-57" r="2"/>')}${ring(32, '<path d="M-7-72Q0-96 7-72"/><circle cy="-90" r="1.500"/>')}</svg>`;
+const add = (cls, inner) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = inner; d.setAttribute("aria-hidden", "true"); document.body.appendChild(d); };
+add("sky", ["top:-18%;right:-35%", "top:38%;left:-45%", "bottom:-22%;right:-30%"].map(p => `<div class="mandala" style="${p}">${mandala}</div>`).join("") +
+  Array.from({ length: 22 }, (_, i) => `<span class="glow" style="left:${i * 37 % 100}%;width:${3 + i % 3 * 2}px;height:${3 + i % 3 * 2}px;animation-duration:${9 + i % 7 * 2}s;animation-delay:-${i * 1.3}s"></span>`).join(""));
+add("sky", ["top:8%;left:-20%", "top:62%;right:-18%"].map(p => `<div class="mandala" style="${p};width:min(55vw,300px);animation-direction:reverse">${mandala}</div>`).join("") +
+  Array.from({ length: 26 }, (_, i) => `<span class="twinkle" style="left:${(i * 29 + 7) % 97}%;top:${(i * 43 + 5) % 95}%;font-size:${10 + i % 4 * 4}px;animation-delay:-${i * .6}s">✦</span>`).join(""));
+</script>
+</body>
+</html>
